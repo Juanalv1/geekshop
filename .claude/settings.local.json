@@ -6,7 +6,8 @@
       "Bash(curl http://localhost:3000)",
       "Bash(npm run build:*)",
       "Bash(taskkill:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(git add:*)"
     ]
   }
 }
