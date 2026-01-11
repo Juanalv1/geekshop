@@ -1,36 +1,171 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GeekShop - E-Commerce Prototype
+
+A modern, high-performance e-commerce prototype built with Next.js and TailwindCSS, featuring a distinctive **Neo-Arcade** aesthetic perfect for geek/nerd culture stores.
+
+## Design Concept
+
+**Neo-Arcade Marketplace** - A bold fusion of retro gaming aesthetics with modern brutalism:
+- Neon cyan, magenta, and yellow color palette
+- CRT scan line effects and glitch animations
+- Retro-futuristic typography (Press Start 2P, Space Mono)
+- Grid-breaking layouts with diagonal elements
+- Glow effects and animated borders
+
+## Features
+
+### Core Functionality
+- Product catalog with 15 sample geek products (mangas, comics, books, figures, merch)
+- Category-based filtering system
+- Search functionality
+- Shopping cart with local storage persistence
+- Product detail pages with dynamic routing
+- Responsive design (mobile-first)
+- Smooth animations and micro-interactions
+
+### Pages
+1. **Home** (`/`) - Hero section, category browser, featured products
+2. **Shop** (`/shop`) - Full catalog with search and category filters
+3. **Product Detail** (`/product/[id]`) - Individual product pages with related items
+4. **Cart Sidebar** - Slide-in cart panel with quantity controls
+
+### Tech Stack
+- **Framework**: Next.js 16.1.1 (App Router)
+- **Styling**: TailwindCSS 4.0
+- **Language**: TypeScript
+- **State Management**: React Context API
+- **Storage**: LocalStorage for cart persistence
 
 ## Getting Started
 
-First, run the development server:
+### Installation
+
+```bash
+npm install
+```
+
+### Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── app/
+│   ├── layout.tsx          # Root layout with CartProvider
+│   ├── page.tsx            # Home page
+│   ├── globals.css         # Global styles & animations
+│   ├── shop/
+│   │   └── page.tsx        # Shop catalog page
+│   └── product/
+│       └── [id]/
+│           └── page.tsx    # Dynamic product detail page
+├── components/
+│   ├── Header.tsx          # Navigation header
+│   ├── Cart.tsx            # Shopping cart sidebar
+│   └── ProductCard.tsx     # Product card component
+├── context/
+│   └── CartContext.tsx     # Shopping cart state management
+└── lib/
+    └── products.ts         # Product data & utilities
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customization Tips
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Changing Brand Name
+The store uses the generic name "GeekShop". To customize:
+- Update `app/layout.tsx` metadata
+- Modify header branding in `components/Header.tsx`
+- Adjust footer in `app/page.tsx`
 
-## Deploy on Vercel
+### Adding Real Products
+Edit `lib/products.ts`:
+```typescript
+{
+  id: 'unique-id',
+  name: 'Product Name',
+  category: 'mangas' | 'comics' | 'books' | 'figures' | 'merch',
+  price: 29.99,
+  image: '/path/to/image.jpg',
+  description: 'Product description',
+  stock: 50,
+  featured: true // optional
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Color Scheme
+Modify CSS variables in `app/globals.css`:
+```css
+:root {
+  --neon-cyan: #00ffff;
+  --neon-magenta: #ff00ff;
+  --neon-yellow: #ffff00;
+  /* ... more colors */
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Performance
+
+- Server-side rendering with Next.js App Router
+- CSS-only animations (no JavaScript libraries needed)
+- Optimized component loading
+- Lazy loading for images (when real images are added)
+
+## Browser Support
+
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+
+## Next Steps for Full Production
+
+1. **Backend Integration**
+   - Connect to real API/database
+   - Implement user authentication
+   - Add order management system
+
+2. **Payment Integration**
+   - Stripe/PayPal checkout
+   - Order confirmation emails
+   - Invoice generation
+
+3. **Enhanced Features**
+   - Wishlist functionality
+   - Product reviews & ratings
+   - Advanced filtering (price range, sorting)
+   - Size/variant selection
+
+4. **SEO & Analytics**
+   - Meta tags optimization
+   - Google Analytics
+   - Sitemap generation
+
+5. **Admin Dashboard**
+   - Product management
+   - Order tracking
+   - Inventory control
+
+## Demo Notes
+
+This is a **functional prototype** designed to demonstrate:
+- Professional UI/UX design
+- Modern React patterns
+- Responsive layout
+- Interactive shopping experience
+
+Perfect for presenting to clients to showcase capabilities before full development.
+
+## License
+
+Prototype built for demonstration purposes.
